@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Exam Time Table Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+        <h1>Exam Time Table Generator</h1>
+
+        <form action="/exam" method="POST">
+
+         <input type="text"
+             name="subjects"
+             placeholder="Maths, Physics, Chemistry"
+             required>
+
+         <input type="text"
+             name="exam_dates"
+             placeholder="2026-06-10, 2026-06-12, 2026-06-14"
+             required>
+
+         <input type="text"
+             name="preferred_times"
+             placeholder="09:00-11:00,13:00-15:00 (optional)">
+
+         <input type="text"
+             name="rooms"
+             placeholder="R101, R102, R103 (optional)">
+
+         <input type="number" name="gap_days" min="0" max="7" value="1" placeholder="Study gap days">
+
+         <button type="submit">Generate Timetable</button>
+
+        </form>
+
+    {% if timetable %}
+
+    <table>
+
+        <tr>
+            <th>Time</th>
+            <th>Subject</th>
+            <th>Activity</th>
+        </tr>
+
+        {% for row in timetable %}
+
+        <tr>
+            <td>{{ row.time }}</td>
+            <td>{{ row.subject }}</td>
+            <td>{{ row.activity }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>

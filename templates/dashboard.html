@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>Welcome, {{ user }}!</h1>
+        <p class="subtitle">This is your dashboard. Use it to generate a study schedule based on your subjects and available sessions.</p>
+
+        <div class="feature-list">
+            <div class="feature-item">
+                <h3>Personalized timetable</h3>
+                <p>Create a timetable that rotates your subjects for each session automatically.</p>
+            </div>
+            <div class="feature-item">
+                <h3>Balanced activities</h3>
+                <p>The timetable assigns breaks, revision, practice, and review slots so your day stays productive.</p>
+            </div>
+        </div>
+
+        <div class="button-row">
+            <a class="primary-button" href="{{ url_for('login') }}">Login</a>
+            <a class="primary-button" href="{{ url_for('register') }}">Register</a>
+            <a class="primary-button" href="{{ url_for('timetable') }}">Generate Timetable</a>
+            <a class="primary-button" href="{{ url_for('exam') }}">Exam Timetable</a>
+            <a class="primary-button" href="{{ url_for('saved') }}">Saved Timetables</a>
+            <a class="primary-button" href="{{ url_for('progress') }}">Progress Tracker</a>
+            <a class="primary-button" href="{{ url_for('weekly') }}">Weekly Planner</a>
+            <a class="primary-button" href="{{ url_for('support') }}">Study Support</a>
+            <a class="secondary-button" href="{{ url_for('logout') }}">Logout</a>
+        </div>
+
+        <div class="info-box">
+            <h2>Project upgrade</h2>
+            <p>This app now supports saved timetables, exam planning, input validation, and a more polished design.</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

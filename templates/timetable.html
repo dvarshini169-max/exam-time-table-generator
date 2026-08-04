@@ -1,0 +1,134 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Timetable Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>Study Timetable Generator</h1>
+        <p class="subtitle">Welcome, {{ user }}. Enter your subjects below and choose how many study sessions you want.</p>
+
+        {% if message %}
+        <div class="alert">{{ message }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <input type="text"
+                   name="subjects"
+                   value="{{ subject_list }}"
+                   placeholder="Maths, Physics, Chemistry"
+                   required>
+
+            <input type="number"
+                   name="hours"
+                   value="{{ hours }}"
+                   placeholder="Enter Study Sessions"
+                   min="1"
+                   max="10"
+                   required>
+
+            <input type="text"
+                   name="weak_subjects"
+                   value="{{ weak_subjects }}"
+                   placeholder="Weak subjects (if you need extra help)"
+                   title="Weak subjects will receive extra focus when help mode is enabled">
+
+            <label>How would you describe your current level?</label>
+            <select name="student_level">
+                <option value="below-average" {% if student_level == 'below-average' %}selected{% endif %}>Below Average</option>
+                <option value="average" {% if student_level == 'average' %}selected{% endif %}>Average</option>
+                <option value="above-average" {% if student_level == 'above-average' %}selected{% endif %}>Above Average</option>
+            </select>
+
+            <label class="checkbox-label">
+                <input type="checkbox" name="help_mode" {% if help_mode %}checked{% endif %}>
+                Enable extra help mode for weak subject focus
+            </label>
+
+            <button type="submit">Generate</button>
+        </form>
+
+        <div class="button-row">
+            <a class="secondary-button" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+            <a class="secondary-button" href="{{ url_for('logout') }}">Logout</a>
+        </div>
+
+        {% if motivation %}
+        <div class="motivational">{{ motivation }}</div>
+        {% endif %}
+
+        {% if timetable %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Subject</th>
+                        <th>Activity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in timetable %}
+                    <tr class="activity-{{ row.activity|lower|replace(' ', '-') }}">
+                        <td>{{ row.time }}</td>
+                        <td>{% if row.subject %}{{ row.subject }}{% else %}<span class="empty-slot">&nbsp;</span>{% endif %}</td>
+                        <td>{{ row.activity }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if weak_focus %}
+        <div class="table-wrapper weak-focus-table">
+            <h2>Weak Subject Focus Plan</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Subject</th>
+                        <th>Focus</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in weak_focus %}
+                    <tr>
+                        <td>{{ row.time }}</td>
+                        <td>{{ row.subject }}</td>
+                        <td>{{ row.activity }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('save_timetable') }}">
+            <input type="hidden" name="user" value="{{ user }}">
+            <input type="hidden" name="subjects" value="{{ subject_list }}">
+            <input type="hidden" name="weak_subjects" value="{{ weak_subjects }}">
+            <input type="hidden" name="student_level" value="{{ student_level }}">
+            <input type="hidden" name="help_mode" value="{% if help_mode %}on{% endif %}">
+            <input type="hidden" name="hours" value="{{ hours }}">
+            <button type="submit">Save Timetable</button>
+        </form>
+        {% endif %}
+
+        <div class="info-box">
+            <h2>Tips for success</h2>
+            <ul>
+                <li>Use short, focused study sessions.</li>
+                <li>Mix difficult and easier subjects across your day.</li>
+                <li>Take regular breaks to stay fresh.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Study Support</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>Study Support for Every Student</h1>
+        <p class="subtitle">This page gives extra guidance for students who want to improve, especially those who feel below average.</p>
+
+        <div class="info-box">
+            <h2>How to use the app</h2>
+            <ul>
+                <li>Choose your subjects and how many study sessions you want.</li>
+                <li>Enter weak subjects to focus on topics that need more practice.</li>
+                <li>Enable extra help mode to assign more review and practice time.</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h2>Extra support tips</h2>
+            <ul>
+                <li>Study in short, regular sessions instead of long marathon sessions.</li>
+                <li>Start with the subjects you find hardest.</li>
+                <li>Take a short break after every 45 minutes of focused work.</li>
+                <li>Use revision and practice slots to build confidence.</li>
+                <li>Save timetables and review them before starting the next day.</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h2>Encouragement</h2>
+            <p>Improvement takes time. Use this app to create a simple plan and follow it one step at a time.</p>
+            <p>Small progress every day is better than trying to study everything at once.</p>
+        </div>
+
+        <div class="button-row">
+            <a class="secondary-button" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+            <a class="secondary-button" href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Weekly Revision Planner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>Weekly Revision Planner</h1>
+        <p class="subtitle">Create a weekly study plan that includes your weak topics and spreads subjects across the week.</p>
+
+        {% if message %}
+        <div class="alert">{{ message }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <input type="text"
+                   name="subjects"
+                   value="{{ subject_list }}"
+                   placeholder="Maths, Physics, Chemistry"
+                   required>
+
+            <input type="text"
+                   name="weak_subjects"
+                   value="{{ weak_subjects }}"
+                   placeholder="Weak subjects (optional)">
+
+            <label>Days per week:</label>
+            <input type="number" name="days" value="{{ days }}" min="1" max="7" required>
+
+            <button type="submit">Create Weekly Plan</button>
+        </form>
+
+        {% if schedule %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Subject</th>
+                        <th>Focus</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in schedule %}
+                    <tr>
+                        <td>{{ item.day }}</td>
+                        <td>{{ item.subject }}</td>
+                        <td>{{ item.focus }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+
+        <div class="info-box">
+            <h2>Weekly planner tips</h2>
+            <ul>
+                <li>Use 3-5 study days for a balanced weekly schedule.</li>
+                <li>Repeat weak subjects more often to build confidence.</li>
+                <li>Keep one day for review if you plan 5+ days.</li>
+            </ul>
+        </div>
+
+        <div class="button-row">
+            <a class="secondary-button" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+            <a class="secondary-button" href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

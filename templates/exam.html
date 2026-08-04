@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Exam Timetable</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>Exam Time Table Generator</h1>
+        <p class="subtitle">Enter exam subjects, dates and optional slots/rooms to generate a conflict-free exam timetable.</p>
+
+        {% if message %}
+        <div class="alert">{{ message }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <label>Subjects (comma separated)</label>
+            <input type="text" name="subjects" value="{{ subject_list }}" placeholder="Maths, Physics, Chemistry" required>
+
+            <label>Exam dates (comma separated, YYYY-MM-DD)</label>
+            <input type="text" name="exam_dates" value="{{ date_list }}" placeholder="2026-06-10, 2026-06-12, 2026-06-15" required>
+
+            <label>Preferred times per exam (optional, comma separated, format HH:MM-HH:MM)</label>
+            <input type="text" name="preferred_times" value="{{ preferred_times }}" placeholder="09:00-11:00,13:00-15:00">
+
+            <label>Room numbers per exam (optional, comma separated)</label>
+            <input type="text" name="rooms" value="{{ rooms_list_text }}" placeholder="R101, R102, R103">
+
+            <div class="inline-fields">
+                <label>Day start</label>
+                <input type="text" name="day_start" value="{{ day_start }}" placeholder="09:00">
+                <label>Day end</label>
+                <input type="text" name="day_end" value="{{ day_end }}" placeholder="17:00">
+                <label>Slot duration (minutes)</label>
+                <input type="number" name="slot_duration" value="{{ slot_duration }}" min="30" step="30">
+            </div>
+
+            <div class="inline-fields">
+                <label>Study gap days</label>
+                <input type="number" name="gap_days" value="{{ request.form.get('gap_days', 1) }}" min="0" max="7">
+            </div>
+
+            <button type="submit">Generate Exam Schedule</button>
+            <button type="submit" formaction="/save_exam">Save Exam Schedule</button>
+        </form>
+
+        <div class="button-row">
+            <a class="secondary-button" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+            <a class="secondary-button" href="{{ url_for('logout') }}">Logout</a>
+        </div>
+
+        {% if exam_timetable %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Subject</th>
+                        <th>Date</th>
+                        <th>Start</th>
+                        <th>End</th>
+                        <th>Room</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for exam in exam_timetable %}
+                    {% if exam.is_gap %}
+                    <tr class="gap-row">
+                        <td>{{ loop.index }}</td>
+                        <td colspan="5">{{ exam.display_date }} — Study Gap</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ exam.subject }}</td>
+                        <td>{{ exam.display_date or exam.exam_date }}</td>
+                        <td>{{ exam.start_time or '-' }}</td>
+                        <td>{{ exam.end_time or '-' }}</td>
+                        <td>{{ exam.room or '-' }}{% if exam.conflict %} <strong> (CONFLICT)</strong>{% endif %}</td>
+                    </tr>
+                    {% endif %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+
+        <div class="info-box">
+            <h2>How to use</h2>
+            <ul>
+                <li>Enter subjects separated by commas.</li>
+                <li>Enter exam dates in matching order using YYYY-MM-DD.</li>
+                <li>Click Create Exam Plan to see suggested study priorities.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

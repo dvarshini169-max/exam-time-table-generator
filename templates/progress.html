@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Progress Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>Progress Tracker</h1>
+        <p class="subtitle">Track how many saved schedules include your weak subjects and review the focus areas.</p>
+
+        {% if progress %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Weak Subject</th>
+                        <th>Focus Count</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for subject, count in progress.items() %}
+                    <tr>
+                        <td>{{ subject }}</td>
+                        <td>{{ count }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert">No progress recorded yet. Save a timetable with weak subjects to start tracking improvement.</div>
+        {% endif %}
+
+        <div class="info-box">
+            <h2>How to use progress tracking</h2>
+            <ul>
+                <li>Save timetables with weak subjects identified.</li>
+                <li>Use the tracker to see which subjects you are reviewing most.</li>
+                <li>Focus on subjects with the lowest count to balance your study plan.</li>
+            </ul>
+        </div>
+
+        <div class="button-row">
+            <a class="secondary-button" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+            <a class="secondary-button" href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

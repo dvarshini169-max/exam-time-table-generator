@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Saved Timetables</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>Saved Timetables</h1>
+        <p class="subtitle">Here are your saved schedules. You can use them as a reference for your study plan.</p>
+
+        {% if saved_timetables %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Saved At</th>
+                        <th>Subjects</th>
+                        <th>Sessions</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in saved_timetables %}
+                    <tr>
+                        <td>{{ item.saved_at }}</td>
+                        <td>{{ item.subjects }}</td>
+                        <td>{{ item.hours }}</td>
+                        <td>
+                            {% if item.weak_subjects %}
+                            <strong>Weak subjects:</strong> {{ item.weak_subjects }}<br>
+                            {% endif %}
+                            {% if item.help_mode %}
+                            <strong>Extra help mode:</strong> Yes<br>
+                            {% endif %}
+                            <ul>
+                                {% for row in item.entries %}
+                                <li>{{ row.time }} — {{ row.subject }} ({{ row.activity }})</li>
+                                {% endfor %}
+                            </ul>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert">You have no saved timetables yet. Generate one and click Save Timetable.</div>
+        {% endif %}
+
+        {% if saved_exams %}
+        <h2>Saved Exam Schedules</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Saved At</th>
+                        <th>Subjects / Dates</th>
+                        <th>Details</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ex in saved_exams %}
+                    <tr>
+                        <td>{{ ex.saved_at }}</td>
+                        <td>
+                            <strong>Subjects:</strong> {{ ex.subjects }}<br>
+                            <strong>Dates:</strong> {{ ex.dates }}
+                        </td>
+                        <td>
+                            <ul>
+                                {% for row in ex.entries %}
+                                <li>{{ row.exam_date }} {{ row.start_time }}-{{ row.end_time }} — {{ row.subject }} ({{ row.room or '-' }}){% if row.conflict %} <strong>CONFLICT</strong>{% endif %}</li>
+                                {% endfor %}
+                            </ul>
+                        </td>
+                        <td>
+                            <a class="secondary-button" href="{{ url_for('export_exam', user=user, idx=loop.index0) }}">Export CSV</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+
+        <div class="button-row">
+            <a class="secondary-button" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+            <a class="secondary-button" href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
